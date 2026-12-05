@@ -1,0 +1,95 @@
+import type { Source } from './types';
+
+export const SOURCES: Source[] = [
+  {
+    id: 'guia',
+    title: 'Guía de estudio para aspirantes a SE y CAE. Proceso Electoral Concurrente 2026-2027 (1.ª ed.)',
+    institution: 'INE – Dirección Ejecutiva de Capacitación Electoral y Educación Cívica (DECEyEC)',
+    date: '2026',
+    url: 'https://ine.mx/convocatoria-para-supervisores-capacitadores-electorales-2026-2027/',
+    note: 'Fuente principal del curso. PDF de la guía oficial; las secciones 1.2.5.3, 1.2.5.4, 1.2.5.5 y los pasos 1–5 de 5.2.1 aparecen vacíos en el archivo.',
+  },
+  {
+    id: 'lgipe',
+    title: 'Ley General de Instituciones y Procedimientos Electorales (LGIPE), texto vigente',
+    institution: 'Cámara de Diputados del H. Congreso de la Unión',
+    date: 'Última reforma publicada DOF 02-06-2026',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LGIPE.pdf',
+    note: 'Se citan artículos cuyo texto anterior al 2 de marzo de 2023 recuperó vigencia por sentencia de la SCJN (declaratoria publicada en DOF 24-11-2023).',
+  },
+  {
+    id: 'ecae',
+    title: 'Extracto del Acuerdo INE/CG489/2026 por el que se aprueba la Estrategia de Capacitación y Asistencia Electoral 2026-2027 y sus anexos',
+    institution: 'INE – Consejo General (publicado en el DOF)',
+    date: 'Aprobado el 31-08-2026',
+    url: 'https://sidof.segob.gob.mx/notas/docFuente/5799803',
+    note: 'Incluye: evaluación integral 50% entrevista / 50% conocimientos (60 reactivos); exclusión de febrero y mayo del sorteo del mes; 12 documentos que integran la ECAE.',
+  },
+  {
+    id: 'ecae_boletin',
+    title: 'Aprueba INE Estrategia de Capacitación y Asistencia Electoral 2026-2027 (boletín 359)',
+    institution: 'INE – Central Electoral',
+    date: '31-08-2026',
+    url: 'https://centralelectoral.ine.mx/2026/08/31/aprueba-ine-estrategia-de-capacitacion-y-asistencia-electoral-2026-2027/',
+  },
+  {
+    id: 'conv',
+    title: 'Convocatoria para participar como SE o CAE, Proceso Electoral Concurrente 2026-2027',
+    institution: 'INE',
+    date: 'Noviembre de 2026',
+    url: 'https://ine.mx/wp-content/uploads/2026/11/CARTEL-CONVOCATORIA-DIGITAL.pdf',
+  },
+  {
+    id: 'faq',
+    title: 'Preguntas frecuentes – Reclutamiento de SE y CAE 2026-2027',
+    institution: 'INE',
+    date: 'Noviembre de 2026',
+    url: 'https://portal.ine.mx/wp-content/uploads/2026/11/PREGUNTAS-FRECUENTES.pdf',
+    note: 'Contiene erratas de año (dice 2026 en fechas que corresponden a 2027).',
+  },
+  {
+    id: 'conv_boletin',
+    title: 'Abre INE la contratación para personas Supervisoras Electorales y Capacitadoras Asistentes Electorales',
+    institution: 'INE – Central Electoral',
+    date: '11-11-2026',
+    url: 'https://centralelectoral.ine.mx/2026/11/11/abre-ine-la-contratacion-para-personas-supervisoras-electorales-y-capacitadoras-asistentes-electorales/',
+  },
+  {
+    id: 'conv_boletin2',
+    title: 'El INE abrió el registro para personas supervisoras y capacitadoras de las elecciones de 2027',
+    institution: 'INE – Central Electoral',
+    date: '30-11-2026',
+    url: 'https://centralelectoral.ine.mx/2026/11/30/el-ine-abrio-el-registro-para-personas-supervisoras-y-capacitadoras-de-las-elecciones-de-2027/',
+  },
+  {
+    id: 'prot_pcd_fmdc',
+    title: 'Protocolo para la inclusión de las personas con discapacidad como funcionarios y funcionarias de mesas directivas de casilla',
+    institution: 'INE',
+    date: 'Citado por la guía 2026-2027',
+    url: 'https://igualdad.ine.mx/wp-content/uploads/2017/12/Protocolo-discapacidad.pdf',
+  },
+  {
+    id: 'prot_pcd_voto',
+    title: 'Protocolo para garantizar el derecho al voto y a la participación ciudadana de las personas con discapacidad (lectura fácil)',
+    institution: 'INE',
+    date: 'Citado por la guía 2026-2027',
+    url: 'https://igualdad.ine.mx/wp-content/uploads/2023/02/230127-Protocolo-para-garantizar-los-derechos-político-electorales-de-las-PcD-Version-Lectura-Facil_VF.pdf',
+  },
+  {
+    id: 'prot_trans',
+    title: 'Protocolo para adoptar las medidas tendientes a garantizar a las personas trans el ejercicio del voto en igualdad de condiciones y sin discriminación',
+    institution: 'INE',
+    date: 'Citado por la guía 2026-2027',
+    url: 'https://www.ine.mx/wp-content/uploads/2018/06/DECEyEC-Protocolo-Trans.pdf',
+  },
+  {
+    id: 'judicial',
+    title: 'Reforma constitucional que traslada la elección judicial de 2027 al 4 de junio de 2028',
+    institution: 'Congreso de la Unión (notas legislativas y de prensa)',
+    date: 'Mayo–junio de 2026',
+    url: 'https://www.diputados.gob.mx/LeyesBiblio/ref/lgipe.htm',
+    note: 'PENDIENTE DE VERIFICACIÓN en el DOF. La guía 2026-2027 indica que la renovación del Poder Judicial “será el 2028”.',
+  },
+];
+
+export const sourceById = (id: string) => SOURCES.find((s) => s.id === id);
