@@ -1,4 +1,6 @@
 import { useRoute } from './lib/router';
+import { useStore } from './lib/store';
+import { useTheme } from './lib/theme';
 import { Shell } from './components/Shell';
 import { Home } from './screens/Home';
 import { PathMap } from './screens/PathMap';
@@ -11,6 +13,8 @@ import { Settings } from './screens/Settings';
 
 export function App() {
   const route = useRoute();
+  const { state } = useStore();
+  useTheme(state.settings.theme);
   const key = route.join('/');
   let view;
   switch (route[0]) {

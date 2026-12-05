@@ -8,6 +8,14 @@
     <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <title>INE Academy – Preparación SE y CAE</title>
+    <script>
+      // Aplica el tema guardado antes de pintar la página (evita el destello claro en modo oscuro).
+      try {
+        var p = localStorage.getItem('ine-academy-theme') || 'system';
+        var d = p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = d ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

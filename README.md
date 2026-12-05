@@ -21,6 +21,7 @@ App de estudio (PWA) para preparar el examen de conocimientos de **Supervisor/a 
   - Revisión de las respuestas al final.
 - **Repaso inteligente** con repetición espaciada tipo Leitner (1, 2, 4, 7, 15 y 30 días). Prioriza los temas débiles.
 - **Mis errores.** Cada pregunta fallada sale de la lista cuando la aciertas dos veces seguidas.
+- **Modo oscuro**: en Ajustes → Apariencia (Sistema, Claro u Oscuro).
 - **Gamificación.** XP, racha diaria, meta diaria, 16 insignias, confeti, mensajes de ánimo y corazones opcionales que se pueden desactivar.
 - **Estadísticas.**
   - Avance general y por unidad, promedio y mejor resultado.

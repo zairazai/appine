@@ -39,6 +39,23 @@ export function Settings() {
     <div>
       <PageHead title="⚙️ Ajustes" onBack={() => go('/')} />
       <section className="card">
+        <h3>Apariencia</h3>
+        <div className="seg" role="radiogroup" aria-label="Tema de color">
+          {(
+            [
+              ['system', '🖥️ Sistema'],
+              ['light', '☀️ Claro'],
+              ['dark', '🌙 Oscuro'],
+            ] as const
+          ).map(([v, label]) => (
+            <button key={v} role="radio" aria-checked={state.settings.theme === v} className={state.settings.theme === v ? 'on' : ''} onClick={() => set('theme', v)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <p className="small muted">«Sistema» sigue el modo claro u oscuro de tu teléfono o computadora.</p>
+      </section>
+      <section className="card">
         <h3>Estudio</h3>
         <label className="switch-row">
           <input type="checkbox" checked={state.settings.freeMode} onChange={(e) => set('freeMode', e.target.checked)} />

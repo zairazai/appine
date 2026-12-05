@@ -1,6 +1,7 @@
 import type { Question } from '../data/types';
 import { nextReview, type SrsItem } from './srs';
 import { dayKey, daysBetween } from './util';
+import type { ThemePref } from './theme';
 
 export interface QStat extends SrsItem {
   seen: number;
@@ -46,6 +47,7 @@ export interface Settings {
   freeMode: boolean;
   dailyGoal: number;
   examSize: number;
+  theme: ThemePref;
 }
 
 export interface AppState {
@@ -85,7 +87,7 @@ export function initialState(): AppState {
     cards: {},
     attempts: [],
     badges: {},
-    settings: { hearts: false, freeMode: false, dailyGoal: 50, examSize: 10 },
+    settings: { hearts: false, freeMode: false, dailyGoal: 50, examSize: 10, theme: 'system' },
     answered: 0,
     correctTotal: 0,
     fixedErrors: 0,
