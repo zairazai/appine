@@ -93,20 +93,24 @@ export function poolForLevel(level: 1 | 2 | 3, units: number[]): Question[] {
 export function pickSimulator(s: AppState, level: 1 | 2 | 3, n: number, units: number[]): Question[] {
   const pool = poolForLevel(level, units);
   const counts = usageCounts(s.attempts, (a) => a.kind === 'sim');
-  const byUnit = new Map<number, Question[]>();
   const ordered = byFreshness(pool, counts, s);
-  if (level === 3) ordered.sort((a, b) => b.level - a.level);
-  for (const q of ordered) {
-    if (!byUnit.has(q.unit)) byUnit.set(q.unit, []);
-    byUnit.get(q.unit)!.push(q);
-  }
-  const queues = shuffle([...byUnit.values()]);
+  // En avanzado, primero entran las de nivel 3 y luego se completa con las intermedias.
+  const tiers = level === 3 ? [ordered.filter((q) => q.level === 3), ordered.filter((q) => q.level !== 3)] : [ordered];
   const out: Question[] = [];
-  while (out.length < Math.min(n, pool.length)) {
-    for (const qu of queues) {
-      const q = qu.shift();
-      if (q) out.push(q);
-      if (out.length >= n) break;
+  const target = Math.min(n, pool.length);
+  for (const tier of tiers) {
+    const byUnit = new Map<number, Question[]>();
+    for (const q of tier) {
+      if (!byUnit.has(q.unit)) byUnit.set(q.unit, []);
+      byUnit.get(q.unit)!.push(q);
+    }
+    const queues = shuffle([...byUnit.values()]);
+    while (out.length < target && queues.some((qu) => qu.length > 0)) {
+      for (const qu of queues) {
+        const q = qu.shift();
+        if (q) out.push(q);
+        if (out.length >= target) break;
+      }
     }
   }
   return shuffle(out);
